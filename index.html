@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f9c6d0;
+    --rose: #e8879a;
+    --deep-rose: #c45c75;
+    --petal: #fde8ee;
+    --cream: #fff8f9;
+    --muted: #a0657a;
+    --dark: #3a1a24;
+    --gold: #d4a373;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── PETAL RAIN ─── */
+  .petals-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -40px;
+    width: 12px; height: 12px;
+    border-radius: 50% 0 50% 0;
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    opacity: 0.7;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── PAGE 1: QUESTION ─── */
+  #page-question {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 60% 40%, #fde8ee 0%, #f9c6d0 40%, #e8879a 100%);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #page-question.hide {
+    opacity: 0; transform: scale(1.05); pointer-events: none;
+  }
+  .q-card {
+    text-align: center;
+    padding: 3rem 2.5rem;
+    max-width: 520px;
+    width: 90%;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px);
+    border-radius: 2rem;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    box-shadow: 0 24px 64px rgba(196,92,117,0.2);
+    animation: floatUp 1s ease forwards;
+  }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .flower-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin {
+    0%,100% { transform: rotate(-8deg) scale(1); }
+    50%      { transform: rotate(8deg) scale(1.1); }
+  }
+  .q-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .q-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .q-heading em { color: var(--deep-rose); font-style: italic; }
+  .q-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* Photo placeholder on question page */
+  .q-photo {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9c6d0, #e8879a);
+    margin: 0 auto 1.5rem;
+    border: 4px solid white;
+    box-shadow: 0 8px 24px rgba(196,92,117,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 0.1em;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+  .q-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(196,92,117,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-yes::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-yes:hover::before { transform: translateX(0); }
+  .btn-yes:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(196,92,117,0.5); }
+  .btn-yes:active { transform: translateY(0); }
+
+  /* ─── PAGE 2: MOTHER PANELS ─── */
+  #page-mother {
+    min-height: 100vh;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.2s;
+  }
+  #page-mother.show { opacity: 1; }
+
+  .hero-banner {
+    width: 100%;
+    background: linear-gradient(160deg, #fde8ee 0%, #f9c6d0 50%, #e8879a 100%);
+    padding: 3rem 1.5rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 60px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* Hero photo area */
+  .hero-photo {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(249,198,208,0.8));
+    margin: 0 auto 1.5rem;
+    border: 5px solid white;
+    box-shadow: 0 12px 40px rgba(196,92,117,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: center;
+    overflow: hidden;
+    animation: floatUp 1s ease forwards;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    animation: floatUp 1s 0.1s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--dark);
+    line-height: 1;
+    animation: floatUp 1s 0.2s ease both;
+  }
+  .hero-title span { color: var(--deep-rose); font-style: italic; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-top: 0.7rem;
+    animation: floatUp 1s 0.3s ease both;
+  }
+
+  /* ─── LETTER GRID ─── */
+  .letters-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.2rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  @media (max-width: 700px) {
+    .letters-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  }
+  @media (max-width: 420px) {
+    .letters-grid { grid-template-columns: 1fr; }
+  }
+
+  .letter-card {
+    border-radius: 1.5rem;
+    background: white;
+    box-shadow: 0 6px 30px rgba(196,92,117,0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s;
+    position: relative;
+    border: 1.5px solid rgba(249,198,208,0.4);
+    animation: cardIn 0.6s ease both;
+  }
+  .letter-card:nth-child(1) { animation-delay: 0.1s; }
+  .letter-card:nth-child(2) { animation-delay: 0.2s; }
+  .letter-card:nth-child(3) { animation-delay: 0.3s; }
+  .letter-card:nth-child(4) { animation-delay: 0.4s; }
+  .letter-card:nth-child(5) { animation-delay: 0.5s; }
+  .letter-card:nth-child(6) { animation-delay: 0.6s; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .letter-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(196,92,117,0.22); }
+
+  /* Card face (closed) */
+  .card-face {
+    padding: 2rem 1.5rem 1.5rem;
+    display: flex; flex-direction: column; align-items: center;
+    background: linear-gradient(160deg, var(--cream), var(--petal));
+    min-height: 220px;
+    position: relative;
+  }
+  .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--deep-rose);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+    position: relative;
+  }
+  .big-letter::after {
+    content: '';
+    display: block;
+    width: 40px; height: 3px;
+    background: linear-gradient(90deg, var(--rose), transparent);
+    margin: 4px auto 0;
+    border-radius: 2px;
+  }
+  .card-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Photo placeholder in card */
+  .card-photo {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9c6d0, #e8879a);
+    margin: 0.5rem auto 0.8rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 16px rgba(196,92,117,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.5rem;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 0.08em;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .tap-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--rose);
+    margin-top: auto;
+    opacity: 0.7;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(58, 26, 36, 0.55);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-box {
+    background: white;
+    border-radius: 2rem;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(58,26,36,0.3);
+    transform: translateY(40px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+  }
+  .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+
+  .modal-header {
+    background: linear-gradient(135deg, #fde8ee, #f9c6d0);
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+  .modal-big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--deep-rose);
+    line-height: 1;
+  }
+  .modal-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* Modal photo area */
+  .modal-photo {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9c6d0, #e8879a);
+    margin: 1.2rem auto 0;
+    border: 4px solid white;
+    box-shadow: 0 8px 28px rgba(196,92,117,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 0.08em;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+  .modal-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .modal-body {
+    padding: 2rem 2rem 2.5rem;
+  }
+  .modal-section-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.4rem;
+  }
+  .modal-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  .modal-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: #5a3044;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.7);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--deep-rose);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .modal-close:hover { background: white; transform: rotate(90deg); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    position: relative;
+  }
+  .footer-hearts { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--petal); }
+  ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Petal rain -->
+<div class="petals-container" id="petals"></div>
+
+<!-- PAGE 1: Question -->
+<div id="page-question">
+  <div class="q-card">
+    <div class="q-photo">
+      <!-- PHOTO: Replace this text with <img src="your-photo.jpg" alt="Mom"> -->
+      <img src="2183.jpeg" alt="Mom">
+    </div>
+    <div class="q-eyebrow">A special message awaits</div>
+    <div class="q-heading">Are you my <em>dearest</em> Mum?</div>
+    <p class="q-sub">Something beautiful is waiting just for you ✨</p>
+    <button class="btn-yes" onclick="revealMother()">Yes, it's me 💗</button>
+  </div>
+</div>
+
+<!-- PAGE 2: MOTHER -->
+<div id="page-mother">
+  <div class="hero-banner">
+    <div class="hero-photo">
+      <!-- PHOTO: Replace this text with <img src="your-photo.jpg" alt="Mom"> -->
+      <img src="2183.jpeg" alt="Mom">
+    </div>
+    <div class="hero-eyebrow">Happy Mother's Day</div>
+    <h1 class="hero-title">For the most <span>extraordinary</span> woman</h1>
+    <p class="hero-sub">Six letters. A lifetime of love.</p>
+  </div>
+
+  <div class="letters-grid" id="lettersGrid"></div>
+
+  <footer class="footer">
+    <span class="footer-hearts">💗 🌸 💗</span>
+    With all my love, always and forever.
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-header">
+      <div class="modal-big-letter" id="modalLetter"></div>
+      <div class="modal-label" id="modalLabel"></div>
+      <div class="modal-photo" id="modalPhoto">
+        <!-- PHOTO auto-set -->
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title" id="modalSection"></div>
+      <h2 class="modal-heading" id="modalHeading"></h2>
+      <p class="modal-text" id="modalText"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Petal rain ──
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (8 + Math.random() * 10) + 'px';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = 0.4 + Math.random() * 0.5;
+    petalContainer.appendChild(p);
+  }
+
+  // ── Letter data ──
+  const letters = [
+    {
+      letter: 'M',
+      label: 'Masterclass in Resilience',
+      section: 'The Foundation',
+      heading: 'The strength she has shown',
+      text: "You've taught me that resilience isn't about never falling; it's about how you get back up. From managing the chaos of daily life to being the calm in every storm, your strength is the blueprint I use for my own life.",
+      photoHint: '<img src="2.jpeg" alt="Mom">'
+    },
+    {
+      letter: 'O',
+      label: 'Original Mentor',
+      section: 'The Wisdom',
+      heading: 'My first and most important teacher',
+      text: "Long before I looked for answers in books or from professors, I looked to you. You taught me the value of patience, the importance of kindness, and the secret to finding joy in the smallest moments. Your advice remains my internal compass.",
+      photoHint: '<img src="3.jpeg">'
+    },
+    {
+      letter: 'T',
+      label: 'Thoughtfulness in Tiny Details',
+      section: 'The Care',
+      heading: 'The invisible work you do',
+      text: "It's the things you do when no one is watching — the way you remember everyone's favourite meal, the way you check in when you sense I'm stressed, and the constant, quiet support you provide. You make life feel seamless and supported.",
+      photoHint: '<img src="4.jpeg">'
+    },
+    {
+      letter: 'H',
+      label: 'Heart of the Home',
+      section: 'The Atmosphere',
+      heading: 'The feeling you create around you',
+      text: "A home isn't a place; it's a feeling, and you are the source of it. Whether it's through your laughter or your listening ear, you create a space where everyone feels safe, heard, and completely loved.",
+      photoHint: '<img src="5.jpeg">'
+    },
+    {
+      letter: 'E',
+      label: 'Endless Encouragement',
+      section: 'The Support',
+      heading: 'My loudest cheerleader',
+      text: "Thank you for being my loudest cheerleader. Even when I doubted my own path, your belief in my potential never wavered. Having someone who truly believes in you is the greatest gift a person can receive.",
+      photoHint: '<img src="6.jpeg">'
+    },
+    {
+      letter: 'R',
+      label: 'Rare Grace',
+      section: 'The Conclusion',
+      heading: 'An extraordinary individual',
+      text: "There is a rare kind of grace in the way you handle life — with a mix of humour, grit, and selflessness. You are more than just a mother; you are an extraordinary individual, and I am so lucky to know you.",
+      photoHint: '<img src="7.jpeg">'
+    }
+  ];
+
+  // ── Build grid ──
+  const grid = document.getElementById('lettersGrid');
+  letters.forEach((d, i) => {
+    const card = document.createElement('div');
+    card.className = 'letter-card';
+    card.innerHTML = `
+      <div class="card-face">
+        <div class="big-letter">${d.letter}</div>
+        <div class="card-title">${d.label}</div>
+        <div class="card-photo">
+          <!-- PHOTO: Replace text with <img src="your-photo.jpg" alt=""> -->
+          ${d.photoHint}
+        </div>
+        <div class="tap-hint">Tap to open ✦</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(i));
+    grid.appendChild(card);
+  });
+
+  // ── Modal ──
+  function openModal(i) {
+    const d = letters[i];
+    document.getElementById('modalLetter').textContent = d.letter;
+    document.getElementById('modalLabel').textContent = d.label;
+    document.getElementById('modalSection').textContent = d.section;
+    document.getElementById('modalHeading').textContent = d.heading;
+    document.getElementById('modalText').textContent = d.text;
+    document.getElementById('modalPhoto').innerHTML = `<!-- PHOTO: Replace with <img src="your-photo.jpg" alt=""> -->${d.photoHint}`;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModalBtn() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) closeModalBtn();
+  }
+
+  // ── Page transition ──
+  function revealMother() {
+    document.getElementById('page-question').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('page-question').style.display = 'none';
+      document.getElementById('page-mother').classList.add('show');
+    }, 800);
+    // extra petals burst
+    for (let i = 0; i < 15; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = '-20px';
+      p.style.width = p.style.height = (10 + Math.random() * 14) + 'px';
+      p.style.animationDuration = (4 + Math.random() * 6) + 's';
+      p.style.animationDelay = (Math.random() * 1.5) + 's';
+      petalContainer.appendChild(p);
+      setTimeout(() => p.remove(), 10000);
+    }
+  }
+</script>
+</body>
+</html>
